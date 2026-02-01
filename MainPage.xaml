@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:App_Tasker.ViewModels"
+    x:Class="App_Tasker.MainPage"
+    BackgroundColor="#F7F6E7">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel/>
+    </ContentPage.BindingContext>
+
+
+
+
+    <!-- MAIN LAYOUT -->
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- HEADER -->
+        <Grid BackgroundColor="#9B5FC0"
+              Padding="20"
+              ColumnDefinitions="*,Auto">
+
+            <Label
+                Text="Create new Task"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="White"
+                
+                VerticalOptions="Center"/>
+
+            <Button
+                Grid.Column="1"
+                Text="Add New"
+                Command="{Binding AddTaskCommand}"
+                BackgroundColor="White"
+                TextColor="#9B5FC0"
+                CornerRadius="20"
+                Padding="12,6"/>
+        </Grid>
+        <!-- CATEGORIES -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="20,15,20,5">
+
+            <!-- Categories -->
+            <CollectionView
+        ItemsSource="{Binding Categories}"
+        ItemsLayout="HorizontalList"
+        HeightRequest="110">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                    BackgroundColor="White"
+                    CornerRadius="20"
+                    WidthRequest="140"
+                    HeightRequest="80"
+                    Padding="15"
+                    HasShadow="False">
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}},
+                                      Path=SelectCategoryCommand}"
+                            CommandParameter="{Binding Name}"/>
+                            </Frame.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label
+                            Text="{Binding Name}"
+                            FontAttributes="Bold"
+                            TextColor="Black"
+                            FontSize="14"/>
+
+                                <Label
+                            Text="{Binding Tasks, Converter={StaticResource CountToTextConverter}}"
+                            FontSize="11"
+                            TextColor="Gray"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- + ADD CATEGORY -->
+            <Frame
+        Grid.Column="1"
+        WidthRequest="80"
+        HeightRequest="80"
+        CornerRadius="20"
+        BackgroundColor="#ECEAF3"
+        HasShadow="False"
+        VerticalOptions="Center">
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer
+                Command="{Binding ShowAddCategoryCommand}" />
+                </Frame.GestureRecognizers>
+
+                <Label
+            Text="+"
+            FontSize="36"
+            TextColor="#9B5FC0"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+            </Frame>
+
+        </Grid>
+
+
+        <!-- TASK SECTION -->
+        <VerticalStackLayout Grid.Row="2" Spacing="12" Padding="20">
+
+            <Label
+                Text="My Pending Tasks"
+                FontSize="25"
+                TextColor="Black"
+                FontAttributes="Bold"/>
+
+            <!-- TASK LIST -->
+            <CollectionView ItemsSource="{Binding FilteredTasks}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical"
+                           ItemSpacing="16"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+
+                            <!-- RIGHT SWIPE ACTION -->
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Reveal">
+                                    <SwipeItem
+                        Text="Delete"
+                        BackgroundColor="#E74C3C"
+                        Command="{Binding BindingContext.DeleteTaskCommand,
+                                          Source={RelativeSource AncestorType={x:Type ContentPage}}}" 
+                        CommandParameter="{Binding .}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <!-- TASK CARD -->
+                            <Frame
+                BackgroundColor="#ECEAF3"
+                CornerRadius="20"
+                Padding="16"
+                HasShadow="False">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label
+                        Text="{Binding Title}"
+                        TextColor="Black"
+                        FontSize="14" />
+
+                                    <CheckBox
+                        Grid.Column="1"
+                        IsChecked="{Binding IsCompleted}" />
+                                </Grid>
+
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </VerticalStackLayout>
+        <Grid
+    Grid.RowSpan="3"
+    BackgroundColor="#80000000"
+    IsVisible="{Binding IsAddCategoryVisible}"
+            InputTransparent="False">
+
+            <Frame
+        BackgroundColor="#9B5FC0"
+        Padding="24"
+        CornerRadius="24"
+        WidthRequest="320"
+        VerticalOptions="Center"
+        HorizontalOptions="Center">
+
+                <VerticalStackLayout Spacing="14">
+                    <Label
+                Text="New Category"
+                FontSize="18"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+                    <Entry
+                Placeholder="Category name"
+                Text="{Binding NewCategoryName}" />
+
+                    <Button
+                Text="Add"
+                Command="{Binding AddCategoryCommand}"
+                BackgroundColor="White"
+                TextColor="Black"
+                CornerRadius="18"/>
+
+                    <Button
+                Text="Cancel"
+                Command="{Binding CloseAddCategoryCommand}"
+                BackgroundColor="Transparent"
+                TextColor="Black"/>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

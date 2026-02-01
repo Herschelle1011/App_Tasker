@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="App_Tasker" mvid="bdaf38773baa40dc8e9c0cdfba58bca6">
+  <java-to-managed>
+    <entry java-name="crc645283aa1e1c8ab2b0/MainActivity" managed-name="App_Tasker.MainActivity, App_Tasker" managed-type-token-id="33554441" />
+    <entry java-name="crc645283aa1e1c8ab2b0/MainApplication" managed-name="App_Tasker.MainApplication, App_Tasker" managed-type-token-id="33554442" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc645283aa1e1c8ab2b0/MainActivity" managed-name="App_Tasker.MainActivity, App_Tasker" managed-type-token-id="33554441" />
+    <entry java-name="crc645283aa1e1c8ab2b0/MainApplication" managed-name="App_Tasker.MainApplication, App_Tasker" managed-type-token-id="33554442" />
+  </managed-to-java>
+</api>
